@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reasoning-early-stop-eval-kit"
+version = "0.1.0"
+description = "Test a blind early-stopping rule inside synthetic reasoning traces: tokens saved vs accuracy lost per k, scored per planted trace type"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+
+[tool.setuptools.packages.find]
+include = ["reasoning_early_stop*"]
