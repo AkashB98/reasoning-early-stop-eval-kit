@@ -1,0 +1,107 @@
+{
+  "baseline": {
+    "accuracy": 0.5,
+    "total_tokens": 39121
+  },
+  "by_k": {
+    "2": {
+      "accuracy": 0.5,
+      "accuracy_delta": 0.0,
+      "tokens_saved_pct": 50.205772,
+      "total_tokens": 19480
+    },
+    "3": {
+      "accuracy": 0.5,
+      "accuracy_delta": 0.0,
+      "tokens_saved_pct": 43.953375,
+      "total_tokens": 21926
+    },
+    "4": {
+      "accuracy": 0.5,
+      "accuracy_delta": 0.0,
+      "tokens_saved_pct": 37.644743,
+      "total_tokens": 24394
+    },
+    "5": {
+      "accuracy": 0.25,
+      "accuracy_delta": -0.25,
+      "tokens_saved_pct": 23.054114,
+      "total_tokens": 30102
+    }
+  },
+  "failed": 0,
+  "headline": {
+    "accuracy_at_best_k": 0.5,
+    "accuracy_delta_at_best_k": 0.0,
+    "baseline_accuracy": 0.5,
+    "best_k": 2,
+    "tokens_saved_pct_at_best_k": 50.205772,
+    "wrong_then_fixed_accuracy_at_k2": 0.0,
+    "wrong_then_fixed_accuracy_delta_at_k2": -1.0,
+    "wrong_then_fixed_baseline_accuracy": 1.0
+  },
+  "passed": 12,
+  "results": [
+    {
+      "detail": "baseline=0.5",
+      "name": "G1 never-stop baseline accuracy is exactly 0.5 with the planted per-type pattern (1/0/1/0)",
+      "passed": true
+    },
+    {
+      "detail": "strip_for_rule output keys checked on sample traces",
+      "name": "G2 rule view is blind: stripped steps carry only answer+tokens",
+      "passed": true
+    },
+    {
+      "detail": "plain={'stopped': True, 'stop_step': 1, 'answer': 'a', 'tokens_used': 20}",
+      "name": "G3 rule outcome is unchanged by correctness markers",
+      "passed": true
+    },
+    {
+      "detail": "saved=50.205772% tokens=19480 vs baseline 39121",
+      "name": "G4 at k=2 the rule saves >30% of tokens overall",
+      "passed": true
+    },
+    {
+      "detail": "delta=-1.0",
+      "name": "G5 wrong-then-fixed cost at k=2 is total: accuracy 1.0 -> 0.0",
+      "passed": true
+    },
+    {
+      "detail": "flip hold is 4 steps: k<=4 stops inside the correct run",
+      "name": "G6 correct-then-flipped is rescued at k=2 and k=3, not at k=5",
+      "passed": true
+    },
+    {
+      "detail": "answers change every step, so no stability run forms",
+      "name": "G7 never_correct traces never trigger the rule at any k",
+      "passed": true
+    },
+    {
+      "detail": "k2=50.205772% k3=43.953375% k4=37.644743% k5=23.054114%",
+      "name": "G8 tokens saved decrease monotonically as k rises",
+      "passed": true
+    },
+    {
+      "detail": "best_k=2 saved=50.205772% delta=0.0",
+      "name": "G9 best k loses no overall accuracy and saves the most tokens",
+      "passed": true
+    },
+    {
+      "detail": "stopping inside a held correct answer cannot change it",
+      "name": "G10 early_correct_stable keeps full accuracy at every k",
+      "passed": true
+    },
+    {
+      "detail": "codes=(0, 2)",
+      "name": "G11 CLI check exit codes 0 / 2 (pass / missing file)",
+      "passed": true
+    },
+    {
+      "detail": "two build_report() calls byte-identical as JSON",
+      "name": "G12 full report is deterministic (same seed -> same report)",
+      "passed": true
+    }
+  ],
+  "total": 12
+}
